@@ -65,6 +65,8 @@ share the same network stack: same interfaces, routes, ports and netfilter rules
 
 ## Task 2 – Create namespaces and observe isolation
 
+Create two new network namespaces, red and blue:
+
 ```bash
 ip netns add red
 ip netns add blue
@@ -124,8 +126,8 @@ Deleting a namespace removes the veth end inside it, and the kernel destroys the
 ## Task 4 – Build a node: bridge, two Pods, and egress
 
 Two namespaces joined by a veth pair do not scale. Real nodes put every Pod's veth on a
-**bridge** in the host namespace, the same pattern as the `cni0` bridge of the reference
-bridge CNI plugin.
+**Linux virtual bridge** in the host namespace, the same pattern as the `cni0` bridge of the
+reference bridge CNI plugin.
 
 ```bash
 # The "node" side: a bridge that is also the Pod gateway
@@ -152,8 +154,8 @@ ip -n pod-b link set eth0 up
 ip -n pod-b route add default via 10.88.0.1
 ```
 
-Pod-side interface is named `eth0` and the host side `host-a`, as in a real cluster, where
-the host side has a name like `veth3f2a91c`.
+Pod-side interface is named `eth0`; the host-side veth peers are `host-a` for Pod A and
+`host-b` for Pod B, like the `veth3f2a91c` names on a real node.
 
 Test Pod-to-Pod traffic and see the bridge ports:
 
