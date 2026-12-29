@@ -14,8 +14,8 @@ routes. This module builds that by hand so that Prerequisite 08 (CNI standard)
 and Prerequisite 09 (multi-homed Pods) read as automation of steps
 you already know.
 
-Prerequisites: Prerequisite 00 (`ip`, `ping`) and the CIDR basics
-from Prerequisite 01.
+Prerequisites: Prerequisite 00 (`ip`, `ping`), the CIDR basics
+from Prerequisite 01, and the iptables model from Prerequisite 02.
 
 ---
 
@@ -176,7 +176,7 @@ world. The Pod addresses (10.88.0.0/24) are private: the network outside the nod
 route back to them, so replies would be lost. **NAT egress** fixes this. The node
 rewrites the Pod source address to its own address on the way out, and remembers the
 mapping (connection tracking) to translate the reply back. The node must also forward
-packets, exactly like the MASQUERADE rule from Prerequisite 01, Task 5:
+packets, exactly like the MASQUERADE rule from Prerequisite 02, Task 6:
 
 ```bash
 sysctl -w net.ipv4.ip_forward=1
