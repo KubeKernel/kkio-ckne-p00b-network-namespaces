@@ -65,14 +65,14 @@ share the same network stack: same interfaces, routes, ports and netfilter rules
 
 ## Task 2 – Create namespaces and observe isolation
 
-Create two new network namespaces, red and blue:
+Create two new network namespaces, foo and bar:
 
 ```bash
-ip netns add red
-ip netns add blue
+ip netns add foo
+ip netns add bar
 ls /run/netns                  # one file per named namespace
-ip netns exec red ip -br link  # only a DOWN loopback: nothing else exists inside
-ip netns exec red ip route     # empty routing table
+ip netns exec foo ip -br link  # only a DOWN loopback: nothing else exists inside
+ip netns exec foo ip route     # empty routing table
 ```
 
 `ip netns add NAME` creates an empty file `/run/netns/NAME` and bind-mounts the namespace
@@ -87,22 +87,22 @@ with a single `lo` interface, down, and no routes. It cannot reach anything.
 A veth pair is a virtual cable: whatever enters one end leaves the other.
 
 ```bash
-ip link add veth-red type veth peer name veth-blue
-ip link set veth-red  netns red
-ip link set veth-blue netns blue
+ip link add veth-foo type veth peer name veth-bar
+ip link set veth-foo  netns foo
+ip link set veth-bar netns bar
 
-ip -n red  addr add 10.99.0.1/24 dev veth-red
-ip -n blue addr add 10.99.0.2/24 dev veth-blue
-ip -n red  link set lo up
-ip -n red  link set veth-red up
-ip -n blue link set veth-blue up
+ip -n foo  addr add 10.99.0.1/24 dev veth-foo
+ip -n bar addr add 10.99.0.2/24 dev veth-bar
+ip -n foo  link set lo up
+ip -n foo  link set veth-foo up
+ip -n bar link set veth-bar up
 
-ip netns exec red ping -c 2 10.99.0.2
-ip -n red -br addr
+ip netns exec foo ping -c 2 10.99.0.2
+ip -n foo -br addr
 ```
 
 `ip -n <name>` is shorthand for `ip netns exec <name> ip`. In `ip -br addr` the name
-`veth-red@if3` means "my peer is interface index 3 in another namespace".
+`veth-foo@if3` means "my peer is interface index 3 in another namespace".
 
 **Why move a device between namespaces?** A new namespace is empty, so the only way to give
 it connectivity is to put an interface in it. A veth pair is created in one namespace
@@ -115,8 +115,8 @@ Prerequisite 09.
 Clean up before the next task:
 
 ```bash
-ip netns del red
-ip netns del blue
+ip netns del foo
+ip netns del bar
 ```
 
 Deleting a namespace removes the veth end inside it, and the kernel destroys the peer too.
