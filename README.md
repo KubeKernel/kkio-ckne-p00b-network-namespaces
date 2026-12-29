@@ -14,3 +14,7 @@ practice container is disposable and should be removed when you finish.
 
 The video, recordings, slides, narration scripts and rendering configuration
 live outside this repository.
+
+## Trademarks
+
+Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Kubernetes® and CKNE are trademarks or registered trademarks of The Linux Foundation. KubeKernel is not affiliated with, sponsored by, or endorsed by The Linux Foundation or the Cloud Native Computing Foundation.
