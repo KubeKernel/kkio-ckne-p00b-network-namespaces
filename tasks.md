@@ -135,8 +135,8 @@ ip link set br-pods up
 
 # Pod A
 ip netns add pod-a
-ip link add h-a type veth peer name eth0 netns pod-a
-ip link set h-a master br-pods up
+ip link add host-a type veth peer name eth0 netns pod-a
+ip link set host-a master br-pods up
 ip -n pod-a addr add 10.88.0.11/24 dev eth0
 ip -n pod-a link set lo up
 ip -n pod-a link set eth0 up
@@ -144,22 +144,22 @@ ip -n pod-a route add default via 10.88.0.1
 
 # Pod B
 ip netns add pod-b
-ip link add h-b type veth peer name eth0 netns pod-b
-ip link set h-b master br-pods up
+ip link add host-b type veth peer name eth0 netns pod-b
+ip link set host-b master br-pods up
 ip -n pod-b addr add 10.88.0.12/24 dev eth0
 ip -n pod-b link set lo up
 ip -n pod-b link set eth0 up
 ip -n pod-b route add default via 10.88.0.1
 ```
 
-Pod-side interface is named `eth0` and the host side `h-a`, as in a real cluster, where
+Pod-side interface is named `eth0` and the host side `host-a`, as in a real cluster, where
 the host side has a name like `veth3f2a91c`.
 
 Test Pod-to-Pod traffic and see the bridge ports:
 
 ```bash
 ip netns exec pod-a ping -c 2 10.88.0.12
-bridge link                    # h-a and h-b are ports of br-pods
+bridge link                    # host-a and host-b are ports of br-pods
 ```
 
 `bridge` is the iproute2 tool for the Layer 2 part of Linux networking, the way `ip` is for
